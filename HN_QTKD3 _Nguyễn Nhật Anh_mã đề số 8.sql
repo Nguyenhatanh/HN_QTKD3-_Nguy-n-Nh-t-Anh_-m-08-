@@ -95,7 +95,8 @@ FROM rooms
 limit 1; 
 
 -- Thống kê tổng tiền đặt cọc thu được của từng phòng (RoomId).
-select RoomId, Deposit from bookings 
+select RoomId, SUM(Deposit) from bookings 
+Group by RoomId; 
 
 -- Đếm số lượng đơn đặt phòng theo từng mã khách hàng (CustomerId). Hiển thị: CustomerId, NumberOfBookings.
 select CustomerId, RoomId as NumberOfBookings
